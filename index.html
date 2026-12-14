@@ -247,6 +247,70 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;font-size:13.5px;max-width:calc(100% - 32px);width:max-content;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;word-break:keep-all}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* phone English */
+.callcard{background:linear-gradient(135deg,var(--p-lav),var(--p-sky) 60%,var(--p-mint));border-radius:18px;padding:16px;margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+.callcard h2{margin:0;font-size:19px;text-wrap:balance}
+.callcard p{margin:0;font-size:13.5px;color:var(--muted);word-break:keep-all}
+.cc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.streak{font-size:12px;font-weight:600;color:var(--accent);background:rgba(255,255,255,.7);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tlist{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none}
+.tlist li{background:rgba(255,255,255,.75);border-radius:10px;padding:7px 10px;font-size:13.5px;word-break:keep-all}
+.tlist li.more{background:transparent;color:var(--muted);padding:0 4px;font-size:12.5px}
+.cc-opts{display:flex;gap:8px;flex-wrap:wrap}
+.cc-opts .seg{margin:0;flex:1;min-width:140px;background:rgba(255,255,255,.75);border-color:transparent}
+.callbtn{background:var(--good);color:#fff;border-color:transparent;min-height:54px;font-size:16.5px;border-radius:16px}
+.callbtn svg{width:20px;height:20px}
+.call{position:fixed;inset:0;z-index:55;background:linear-gradient(180deg,var(--p-lav) 0%,var(--bg) 45%,var(--p-mint) 100%);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.call-in{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.c-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.c-time{font-family:var(--f-mono);font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.c-time.late{color:var(--bad)}
+.c-who{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:4px}
+.ava{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:700;color:var(--accent);background:#fff;box-shadow:var(--shadow);position:relative}
+.ava::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid var(--accent);opacity:0}
+.ava.talk::after{animation:ring 1.4s ease-out infinite}
+.ava.ring::after{animation:ring 1s ease-out infinite;border-color:var(--good)}
+@keyframes ring{0%{opacity:.6;transform:scale(.92)}100%{opacity:0;transform:scale(1.18)}}
+.c-who b{font-size:18px}
+.c-st{font-size:13px;color:var(--muted);min-height:1.4em}
+.c-line{background:var(--paper);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+.c-line .t{font-family:var(--f-en);font-size:21px;line-height:1.4;word-break:break-word}
+.c-line .k{font-size:14px;color:var(--muted);margin-top:6px;word-break:keep-all}
+.c-line .tools{display:flex;flex-wrap:wrap;gap:2px;margin:8px -6px -6px}
+.c-hint{background:var(--p-lemon);border-radius:12px;padding:10px 12px;font-size:14px;word-break:keep-all}
+.c-hint b{display:block;font-size:12px;color:var(--warn);margin-bottom:2px}
+.c-hint .en{font-size:16px;margin-top:4px}
+.c-fb{background:var(--p-mint);border-radius:12px;padding:9px 12px;font-size:13px}
+.c-fb .t{font-family:var(--f-en);font-size:16px;line-height:1.35;margin-top:2px}
+.c-fb .why{color:var(--muted);word-break:keep-all}
+.miss{display:flex;flex-direction:column;gap:6px}
+.miss-h{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted)}
+.miss-h b{color:var(--ink);font-size:14px}
+.mi{display:flex;gap:8px;align-items:flex-start;background:rgba(255,255,255,.8);border-radius:10px;padding:8px 10px;font-size:13.5px;word-break:keep-all}
+.mi i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);margin-top:1px;display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff}
+.mi.on{background:var(--p-mint)}
+.mi.on i{background:var(--good);border-color:var(--good)}
+.mi.focus{outline:2px solid var(--accent);outline-offset:-2px}
+.mi .en{font-size:15px;margin-top:2px}
+.c-me{min-height:1.5em;font-size:15px;color:var(--accent);text-align:center;word-break:break-word}
+.c-ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;margin-top:auto}
+.c-ctl button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:var(--ink);padding:0}
+.c-ctl .rb{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:var(--shadow);color:var(--ink)}
+.c-ctl .rb svg{width:24px;height:24px}
+.c-ctl .talk .rb{width:68px;height:68px;background:var(--accent);color:#fff}
+.c-ctl .talk.on .rb{background:var(--bad);animation:pulse 1.2s infinite}
+.c-ctl .hang .rb{background:var(--bad);color:#fff}
+.c-ctl button[disabled]{opacity:.45}
+.c-in{display:flex;gap:8px;align-items:flex-end}
+.c-in .in{background:rgba(255,255,255,.9)}
+.rep{display:flex;flex-direction:column;gap:12px}
+.rep h2{margin:0;font-size:22px;text-align:center}
+.rep .sum{background:var(--paper);border-radius:14px;box-shadow:var(--shadow);padding:14px;font-size:14.5px;word-break:keep-all}
+.rep .sum ul{margin:8px 0 0;padding-left:18px}
+.rep details{background:rgba(255,255,255,.8);border-radius:12px;padding:10px 12px}
+.rep summary{cursor:pointer;font-weight:600;font-size:14px}
+.tr{font-size:13.5px;margin-top:8px;word-break:break-word}
+.tr b{font-size:11px;color:var(--muted);display:block}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:380px){.brand span{display:none}.ko{font-size:19.5px}.en{font-size:21px}}
 </style>
@@ -262,6 +326,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   <nav class="tabs" id="tabs"><div class="wrap"></div></nav>
 </div>
 <div class="sheet" id="sheet" hidden></div>
+<div class="call" id="call" hidden role="dialog" aria-label="전화영어"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script id="seed" type="application/json">null</script>
@@ -367,15 +432,17 @@ var I={
   t_review:'<svg '+SV+'><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>',
   t_chat:'<svg '+SV+'><path d="M4 5h16v11H9.5L5 20v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>',
   t_trans:'<svg '+SV+'><path d="M3.5 6h9M8 4v2M5.5 6c.6 3 2.6 5.4 5 6.8M10.5 6c-.6 3-2.8 5.9-6 7.4"/><path d="M12.5 20l4-9 4 9M14 16.8h5"/></svg>',
-  t_words:'<svg '+SV+'><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>'
+  t_words:'<svg '+SV+'><path d="M6 3.5h12v17l-6-4-6 4z"/></svg>',
+  phone:'<svg '+SV+'><path d="M5 4h3.5l1.8 4.4-2.2 1.4a11 11 0 0 0 6.1 6.1l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg>',
+  bulb:'<svg '+SV+'><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>'
 };
 
 /* ---------- state ---------- */
-function defaults(){return {v:1,settings:{level:2,daily:8,ipa:true,autoSpeak:false,autoUpdate:true,topics:TOPICS.slice(0,9),gender:'female',accent:'en-US',voiceURI:'',rate:0.95,chatKo:false,chatSpeak:true},cards:{},words:{},pending:[],log:{date:'',newDone:0,extra:0},lastFetch:0,scn:{list:[],at:0},u:0}}
+function defaults(){return {v:1,settings:{level:2,daily:8,ipa:true,autoSpeak:false,autoUpdate:true,topics:TOPICS.slice(0,9),gender:'female',accent:'en-US',voiceURI:'',rate:0.95,chatKo:false,chatSpeak:true,tutor:'emma',callMin:10,cvoice:'airy',engine:'claude'},cards:{},words:{},pending:[],log:{date:'',newDone:0,extra:0},lastFetch:0,scn:{list:[],at:0},calls:[],u:0}}
 function mkBase(b,i){return {id:'b'+(i+1),level:b[0],topic:b[1],ko:b[2],en:b[3],ipa:b[4],note:b[5],words:b[6].map(function(w){return {w:w[0],ipa:w[1],pos:w[2],ko:w[3]}}),v:b[7]?{ko:b[7][0],en:b[7][1],ipa:b[7][2]}:null,src:'base',status:'new',box:0,due:0,added:i,u:0}}
 function mergeMap(dst,src){if(!src)return;Object.keys(src).forEach(function(k){var r=src[k];if(!r||typeof r!=='object')return;var l=dst[k];if(!l||(r.u||0)>(l.u||0))dst[k]=r})}
 function absorb(x){if(!x||typeof x!=='object')return;
-  if(x.settings&&(x.u||0)>=(S.u||0)){S.settings=Object.assign({},S.settings,x.settings);if(x.log)S.log=x.log;S.lastFetch=x.lastFetch||S.lastFetch;if(Array.isArray(x.pending))S.pending=x.pending;if(x.scn&&Array.isArray(x.scn.list))S.scn=x.scn;S.u=x.u||0}
+  if(x.settings&&(x.u||0)>=(S.u||0)){S.settings=Object.assign({},S.settings,x.settings);if(x.log)S.log=x.log;S.lastFetch=x.lastFetch||S.lastFetch;if(Array.isArray(x.pending))S.pending=x.pending;if(x.scn&&Array.isArray(x.scn.list))S.scn=x.scn;if(Array.isArray(x.calls))S.calls=x.calls;S.u=x.u||0}
   mergeMap(S.cards,x.cards);mergeMap(S.words,x.words)}
 var S=defaults();
 (function(){
@@ -397,7 +464,7 @@ function touch(c){c.u=Date.now();markDirty('c:'+c.id)}
 function touchW(w){w.u=Date.now();markDirty('w:'+w.id)}
 function touchP(){S.u=Date.now();markDirty('p')}
 function writeKey(k){
-  if(k==='p')return DB.prof.set({settings:S.settings,log:S.log,lastFetch:S.lastFetch,pending:S.pending,scn:S.scn,u:S.u});
+  if(k==='p')return DB.prof.set({settings:S.settings,log:S.log,lastFetch:S.lastFetch,pending:S.pending,scn:S.scn,calls:S.calls||[],u:S.u});
   var t=k.charAt(0),id=k.slice(2);
   if(t==='c'&&S.cards[id])return DB.prof.collection('cards').doc(id).set(clone(S.cards[id]));
   if(t==='w'&&S.words[id])return DB.prof.collection('words').doc(id).set(clone(S.words[id]));
@@ -427,7 +494,7 @@ async function initCloud(){
     res[2].docs.forEach(function(d){rw[d.id]=clone(d.data())});
     DB={prof:prof};cloud='on';
     if(p.exists){var pd=clone(p.data());
-      if((pd.u||0)>(S.u||0)){S.settings=Object.assign({},S.settings,pd.settings||{});if(pd.log)S.log=pd.log;S.lastFetch=pd.lastFetch||0;if(Array.isArray(pd.pending))S.pending=pd.pending;if(pd.scn&&Array.isArray(pd.scn.list))S.scn=pd.scn;S.u=pd.u}
+      if((pd.u||0)>(S.u||0)){S.settings=Object.assign({},S.settings,pd.settings||{});if(pd.log)S.log=pd.log;S.lastFetch=pd.lastFetch||0;if(Array.isArray(pd.pending))S.pending=pd.pending;if(pd.scn&&Array.isArray(pd.scn.list))S.scn=pd.scn;if(Array.isArray(pd.calls))S.calls=pd.calls;S.u=pd.u}
       else if((S.u||0)>(pd.u||0))dirty.add('p');
     }else if(S.u)dirty.add('p');
     Object.keys(rc).forEach(function(k){var l=S.cards[k];if(!l||(rc[k].u||0)>(l.u||0))S.cards[k]=rc[k]});
@@ -452,12 +519,13 @@ function loadVoices(){try{VOICES=(window.speechSynthesis?speechSynthesis.getVoic
 if(window.speechSynthesis){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',function(){loadVoices();if(!$('#sheet').hidden)renderSheet();if(view==='chat'&&!chat.sc)render()})}catch(e){}}
 function vGender(v){var n=v.name+' '+v.voiceURI;if(FEMALE.test(n))return 'female';if(MALE.test(n))return 'male';return ''}
 function vCands(){var acc=S.settings.accent.toLowerCase();var l=VOICES.filter(function(v){return v.lang.replace('_','-').toLowerCase().indexOf(acc)===0});return l.length?l:VOICES.slice()}
-function pickVoice(){if(!VOICES.length)loadVoices();var s=S.settings;
+function pickVoice(g){if(!VOICES.length)loadVoices();var s=S.settings;g=g||s.gender;
   if(s.voiceURI){var f=VOICES.find(function(v){return v.voiceURI===s.voiceURI});if(f)return {v:f,match:true}}
-  var c=vCands(),g=c.filter(function(v){return vGender(v)===s.gender});
-  if(g.length)return {v:g.find(function(v){return v.localService})||g[0],match:true};
+  var c=vCands(),gl=c.filter(function(v){return vGender(v)===g});
+  if(gl.length)return {v:gl.find(function(v){return v.localService})||gl[0],match:true};
   return {v:c.find(function(v){return v.default})||c[0]||null,match:false}}
 function speak(text,rate){
+  if(useClaudeVoice()||!window.speechSynthesis){say(text,rate);return}
   var ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){toast('이 기기에서는 음성 읽기를 지원하지 않아요.');return}
   try{ss.cancel();var u=new SpeechSynthesisUtterance(text),p=pickVoice();
     if(p.v){u.voice=p.v;u.lang=p.v.lang}else u.lang=S.settings.accent;
@@ -466,6 +534,7 @@ function speak(text,rate){
 
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition, rec=null, listening=false;
 function toggleMic(){
+  if(DICT){if(dictOn&&dictTarget==='chat'){dictStop();return}dictStart('chat');return}
   if(!SR){toast('키보드의 마이크(받아쓰기) 버튼을 눌러 말해 보세요.');return}
   if(listening){try{rec.stop()}catch(e){}return}
   try{rec=new SR();rec.lang=S.settings.accent;rec.interimResults=true;rec.continuous=false;
@@ -476,7 +545,279 @@ function toggleMic(){
     rec.start();listening=true;updMic();
   }catch(e){listening=false;updMic();toast('키보드의 받아쓰기 버튼으로 말해 보세요.')}
 }
-function updMic(){var b=$('[data-act="mic"]');if(b)b.classList.toggle('on',listening)}
+function updMic(){var b=$('[data-act="mic"]');if(b)b.classList.toggle('on',listening||(dictOn&&dictTarget==='chat'))}
+/* ---------- Claude voice & dictation (with device fallbacks) ---------- */
+var TTS=null, DICT=null, ttsOff=false, dictOn=false, dictTarget=null, dictBuf={fin:'',part:''}, dictSendOnStop=false;
+var CVOICES=[['airy','목소리 A'],['buttery','목소리 B'],['glassy','목소리 C'],['rounded','목소리 D']];
+async function initVoice(){
+  var c=window.claude;if(!c||!c.use)return;
+  try{TTS=await c.use('tts')}catch(e){TTS=null}
+  try{DICT=await c.use('dictation')}catch(e){DICT=null}
+  if(DICT){
+    DICT.onPartial(function(e){dictBuf.part=e.text||'';dictShow()});
+    DICT.onFinal(function(e){var t=e.text||'';if(!dictBuf.fin)t=t.replace(/^\s+/,'');dictBuf.fin+=t;dictBuf.part='';dictShow()});
+    DICT.onState(function(e){
+      dictOn=e.state!=='idle';updMic();if(call.on&&call.phase==='talk')updCallCtl();
+      if(e.state==='idle'){
+        if(e.reason==='not_granted'||e.reason==='unavailable'){DICT=null;toast('음성 입력을 쓸 수 없어요. 키보드의 받아쓰기 버튼으로 말해 보세요.')}
+        if(dictTarget==='call'&&dictSendOnStop){dictSendOnStop=false;sendCall()}
+      }
+    });
+  }
+  if(TTS&&TTS.setRate){try{TTS.setRate(S.settings.rate)}catch(e){}}
+  if(!$('#sheet').hidden)renderSheet();
+  if(view==='chat')render();
+}
+function useClaudeVoice(){return !!TTS&&!ttsOff&&S.settings.engine!=='device'}
+function dictEl(){return dictTarget==='call'?$('#cIn'):$('#chatIn')}
+function dictShow(){
+  var el=dictEl(),txt=(dictBuf.fin+(dictBuf.part?(dictBuf.fin?' ':'')+dictBuf.part:'')).trim();
+  if(el){el.value=txt;autosize(el)}
+  if(dictTarget==='chat')chatDraft=txt;
+  if(dictTarget==='call'&&call.on)call.draft=txt;
+  var me=$('#cMe');if(me&&dictTarget==='call')me.textContent=txt||'듣고 있어요…';
+}
+function dictStart(target){
+  /* must run synchronously inside a click */
+  if(!DICT)return false;
+  dictTarget=target;var el=dictEl();dictBuf={fin:el&&el.value?el.value.trim()+' ':'',part:''};
+  if(TTS){try{TTS.stop().catch(function(){})}catch(e){}}
+  try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+  DICT.start({language:S.settings.accent}).catch(function(e){
+    var c=e&&e.code;
+    if(c==='not_granted'||c==='unavailable'){DICT=null;toast('음성 입력을 쓸 수 없어요. 키보드의 받아쓰기 버튼으로 말해 보세요.')}
+    else if(c==='rate_limited')toast('음성 입력이 잠시 바빠요. 조금 뒤 다시 눌러 주세요.');
+    else if(c==='upstream_error')toast('마이크 연결이 불안정해요. 다시 눌러 주세요.');
+    dictOn=false;updMic();if(call.on)updCallCtl();
+  });
+  dictOn=true;updMic();
+  return true;
+}
+function dictStop(){if(DICT&&dictOn){try{DICT.stop().catch(function(){})}catch(e){}}}
+
+/* speak and resolve when finished */
+var sayCtl={browserTimer:null};
+function say(text,rate,gender){
+  rate=rate||S.settings.rate;
+  if(useClaudeVoice()){
+    return TTS.speak(String(text).slice(0,1990),{voice:S.settings.cvoice||'airy',rate:rate}).then(function(){},function(e){
+      var c=e&&e.code;
+      if(c==='not_granted'){ttsOff=true;return}
+      if(c==='stopped')return;
+      return sayDevice(text,rate,gender);
+    });
+  }
+  return sayDevice(text,rate,gender);
+}
+function sayDevice(text,rate,gender){
+  return new Promise(function(res){
+    var ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){res();return}
+    try{ss.cancel();var g=gender||S.settings.gender,u=new SpeechSynthesisUtterance(text),p=pickVoice(g);
+      if(p.v){u.voice=p.v;u.lang=p.v.lang}else u.lang=S.settings.accent;
+      u.rate=rate;u.pitch=p.match?1:(g==='male'?0.78:1.12);
+      var done=false,fin=function(){if(!done){done=true;clearTimeout(sayCtl.browserTimer);res()}};
+      u.onend=fin;u.onerror=fin;
+      sayCtl.browserTimer=setTimeout(fin,Math.max(4000,String(text).length*110/rate));
+      ss.speak(u)}catch(e){res()}
+  });
+}
+function hush(){if(TTS){try{TTS.stop().catch(function(){})}catch(e){}}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+
+/* ---------- phone English ---------- */
+var TUTORS={emma:{name:'Emma',gender:'female'},james:{name:'James',gender:'male'}};
+var call={on:false};
+function dayStart(){var d=new Date();d.setHours(0,0,0,0);return d.getTime()}
+function todayTargets(){
+  var st=dayStart(),cs=allCards();
+  var today=cs.filter(function(c){return (c.last||0)>=st||(c.prio&&(c.added||0)>=st)});
+  var rank=function(c){return c.hard?3:c.mid?2:c.status==='learning'?1:0};
+  today.sort(function(a,b){return rank(b)-rank(a)||(b.last||0)-(a.last||0)});
+  var list=today.slice(0,8),recent=false;
+  if(list.length<3){
+    var more=cs.filter(function(c){return c.status==='learning'&&list.indexOf(c)<0}).sort(function(a,b){return rank(b)-rank(a)||(b.last||0)-(a.last||0)});
+    if(more.length){recent=true;list=list.concat(more.slice(0,6-list.length))}
+  }
+  return {list:list,recent:recent,today:today.length};
+}
+function callStreak(){
+  var days={};(S.calls||[]).forEach(function(c){days[c.d]=1});
+  var n=0,d=new Date();if(!days[todayStr()])d.setDate(d.getDate()-1);
+  for(;;){var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(days[k]){n++;d.setDate(d.getDate()-1)}else break}
+  return n;
+}
+function callCardHTML(){
+  var s=S.settings,tg=todayTargets(),L=tg.list,streak=callStreak(),doneToday=(S.calls||[]).some(function(c){return c.d===todayStr()});
+  var head='<div class="cc-top"><div><span class="eyebrow">전화영어</span><h2>'+(L.length?(tg.recent?'최근 학습한 문장으로 통화해요':'오늘 배운 문장 '+L.length+'개로 통화해요'):'오늘 배운 문장으로 통화해요')+'</h2></div>'+(streak?'<span class="streak">'+streak+'일 연속</span>':'')+'</div>';
+  if(!L.length)return '<section class="callcard">'+head+'<p>아직 학습한 문장이 없어요. 학습 탭에서 문장을 보고 오면 튜터가 그 문장을 써먹게 도와줘요.</p><button class="btn" data-act="go" data-v="learn">학습하러 가기</button></section>';
+  var p=tg.recent?'오늘 학습한 문장이 적어서 최근 문장을 섞었어요. ':'';
+  return '<section class="callcard">'+head+
+   '<p>'+p+'튜터가 상황을 만들어 주면, 아래 표현을 직접 말해서 미션을 채워 보세요.'+(doneToday?' 오늘 이미 한 번 통화했어요.':'')+'</p>'+
+   '<ul class="tlist">'+L.slice(0,3).map(function(c){return '<li>'+h(c.ko)+'</li>'}).join('')+(L.length>3?'<li class="more">외 '+(L.length-3)+'개</li>':'')+'</ul>'+
+   '<div class="cc-opts"><div class="seg">'+Object.keys(TUTORS).map(function(k){return '<button class="'+((s.tutor||'emma')===k?'on':'')+'" data-act="tutor" data-k="'+k+'">'+TUTORS[k].name+'</button>'}).join('')+'</div>'+
+   '<div class="seg">'+[5,10,15].map(function(m){return '<button class="'+((s.callMin||10)===m?'on':'')+'" data-act="callmin" data-m="'+m+'">'+m+'분</button>'}).join('')+'</div></div>'+
+   (AI?'<button class="btn callbtn" data-act="callstart">'+I.phone+'전화 걸기</button>':aiLinkHTML()||'<p class="small">전화영어는 인터넷에 연결된 Claude 앱에서 쓸 수 있어요.</p>')+
+   '</section>';
+}
+function startCall(){
+  if(!AI){toast('전화영어는 인터넷에 연결된 Claude 앱에서 쓸 수 있어요.');return}
+  var tg=todayTargets();if(!tg.list.length){toast('먼저 학습 탭에서 문장을 학습해 주세요.');return}
+  var t=TUTORS[S.settings.tutor||'emma'];
+  /* unlock device speech inside this tap */
+  try{if(!useClaudeVoice()&&window.speechSynthesis){var u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}
+  call={on:true,phase:'ring',tutor:t,targets:tg.list.map(function(c,i){return {id:'t'+(i+1),cid:c.id,en:c.en,ko:c.ko,used:false,hint:0}}),
+    turns:[],start:0,limit:(S.settings.callMin||10)*MIN,busy:false,err:'',focus:null,hintKo:'',showKo:S.settings.chatKo,ctl:null,status:'연결 중…',speaking:false,report:null};
+  var el=$('#call');el.hidden=false;document.body.style.overflow='hidden';
+  try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){call.lock=l},function(){})}catch(e){}
+  renderCall();
+  setTimeout(function(){if(!call.on||call.phase!=='ring')return;call.phase='talk';call.start=Date.now();call.tick=setInterval(tickCall,1000);renderCall();aiCallTurn()},1600);
+}
+function fmtClock(ms){ms=Math.max(0,ms);var s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function tickCall(){var el=$('#cTime');if(!el||!call.start)return;var e=Date.now()-call.start;el.textContent=fmtClock(e)+' / '+fmtClock(call.limit);el.classList.toggle('late',e>=call.limit)}
+function curFocus(){return call.targets.find(function(x){return x.id===call.focus&&!x.used})||call.targets.find(function(x){return !x.used})||null}
+function renderCall(){
+  var el=$('#call');if(!el||!call.on)return;
+  if(call.phase==='report'){el.innerHTML='<div class="call-in">'+reportHTML()+'</div>';return}
+  var t=call.tutor,last=null;for(var i=call.turns.length-1;i>=0;i--){if(call.turns[i].who==='ai'){last=call.turns[i];break}}
+  var lastMe=call.turns.length&&call.turns[call.turns.length-1].who==='me'?call.turns[call.turns.length-1]:null;
+  var fbTurn=null;for(var j=call.turns.length-1;j>=0;j--){if(call.turns[j].who==='me'){if(call.turns[j].fb)fbTurn=call.turns[j];break}}
+  var used=call.targets.filter(function(x){return x.used}).length,f=curFocus();
+  var avaCls=call.phase==='ring'?'ring':call.speaking?'talk':'';
+  var html='<div class="call-in">'+
+   '<div class="c-top"><span>전화영어 · Lv.'+S.settings.level+'</span><span class="c-time" id="cTime">'+(call.start?fmtClock(Date.now()-call.start):'0:00')+' / '+fmtClock(call.limit)+'</span></div>'+
+   '<div class="c-who"><div class="ava '+avaCls+'">'+h(t.name.charAt(0))+'</div><b>'+h(t.name)+'</b><span class="c-st" id="cSt">'+h(call.status)+'</span></div>';
+  if(last){
+    html+='<div class="c-line"><div class="t">'+h(last.t)+'</div>'+(call.showKo&&last.ko?'<div class="k">'+h(last.ko)+'</div>':'')+
+     '<div class="tools"><button class="lnk" data-act="crepeat">'+I.speak+'다시 듣기</button><button class="lnk" data-act="cslow">천천히</button><button class="lnk" data-act="cko">'+(call.showKo?'번역 숨기기':'한국어')+'</button></div></div>';
+  }
+  if(call.err)html+='<div class="err"><span>'+h(call.err)+'</span><button class="btn sm" data-act="cretry">다시 시도</button></div>';
+  if(fbTurn&&fbTurn===lastMe)html+='<div class="c-fb"><span class="eyebrow">이렇게 말하면 더 자연스러워요</span><div class="t">'+h(fbTurn.fb.better)+'</div>'+(fbTurn.fb.why?'<div class="why">'+h(fbTurn.fb.why)+'</div>':'')+'</div>';
+  if(call.hintKo||(f&&f.hint)){
+    html+='<div class="c-hint"><b>힌트</b>'+(call.hintKo?h(call.hintKo):h(f.ko))+(f&&f.hint>=1?'<div class="en">'+h(f.hint>=2?f.en:hintStart(f.en))+'</div>':'')+'</div>';
+  }
+  html+='<div class="miss"><div class="miss-h"><b>오늘의 미션</b><span>'+used+' / '+call.targets.length+' 사용</span></div>'+
+   call.targets.map(function(x){return '<div class="mi'+(x.used?' on':'')+(f&&f.id===x.id&&!x.used?' focus':'')+'"><i>'+(x.used?'✓':'')+'</i><div><div>'+h(x.ko)+'</div>'+(x.used?'<div class="en">'+h(x.en)+'</div>':'')+'</div></div>'}).join('')+'</div>';
+  html+='<div class="c-me" id="cMe">'+(dictOn&&dictTarget==='call'?h(dictBuf.fin+dictBuf.part)||'듣고 있어요…':'')+'</div>'+
+   '<div class="c-ctl" id="cCtl">'+callCtlHTML()+'</div>'+
+   '<div class="c-in"><textarea id="cIn" class="in" rows="1" placeholder="'+(DICT?'직접 입력해도 돼요':'키보드의 받아쓰기 버튼으로 말해 보세요')+'" aria-label="내 대답">'+h(call.draft||'')+'</textarea><button class="iconbtn send" data-act="csend" aria-label="보내기">'+I.send+'</button></div>';
+  html+='</div>';
+  el.innerHTML=html;
+  var ta=$('#cIn');if(ta)autosize(ta);
+}
+function callCtlHTML(){
+  var talkOn=dictOn&&dictTarget==='call';
+  return '<button data-act="chint"'+(call.phase!=='talk'?' disabled':'')+'><span class="rb">'+I.bulb+'</span>힌트</button>'+
+   '<button class="talk'+(talkOn?' on':'')+'" data-act="ctalk"'+(call.phase!=='talk'||call.busy?' disabled':'')+'><span class="rb">'+I.mic+'</span>'+(talkOn?'말하고 보내기':DICT?'말하기':'받아쓰기')+'</button>'+
+   '<button data-act="crepeat"'+(call.turns.length?'':' disabled')+'><span class="rb">'+I.speak+'</span>다시 듣기</button>'+
+   '<button class="hang" data-act="chang"><span class="rb">'+I.phone+'</span>끊기</button>';
+}
+function updCallCtl(){var c=$('#cCtl');if(c)c.innerHTML=callCtlHTML();var me=$('#cMe');if(me&&!(dictOn&&dictTarget==='call'))me.textContent=''}
+function setStatus(s){call.status=s;var el=$('#cSt');if(el)el.textContent=s}
+function hintStart(en){var w=String(en).split(/\s+/);return w.slice(0,Math.min(3,Math.max(1,Math.ceil(w.length/3)))).join(' ')+' …'}
+function tokens(s){return norm(s).split(' ').filter(Boolean)}
+function looseUsed(said,target){
+  var a=tokens(said),b=tokens(target);if(b.length<2)return a.join(' ').indexOf(b.join(' '))>=0;
+  var pool={};a.forEach(function(w){pool[w]=(pool[w]||0)+1});var hit=0;
+  b.forEach(function(w){if(pool[w]){pool[w]--;hit++}});
+  return hit/b.length>=0.8;
+}
+function callPrompt(){
+  var s=S.settings,L=LEVELS[s.level],t=call.tutor,el=(Date.now()-call.start)/MIN,left=(call.limit/MIN)-el;
+  var cap=[0,14,18,24,28,32][s.level];
+  var tl=call.targets.map(function(x){return '- '+x.id+' | "'+x.en+'" | '+x.ko+' | '+(x.used?'USED':'not yet')}).join('\n');
+  var allUsed=call.targets.every(function(x){return x.used});
+  var lines=call.turns.slice(-18).map(function(x){return (x.who==='ai'?t.name+': ':'Learner: ')+x.t}).join('\n');
+  var wrap=!call.turns.length?'This is the very start of the call. Greet the learner like a real phone-English tutor calling a student (e.g. "Hi, this is '+t.name+'! Is now a good time to talk?"), then one light small-talk question.'
+    :(left<=1.3||allUsed||call.wantEnd)?'It is time to wrap up NOW: in 2-3 short sentences praise one specific thing they said, name one target phrase to keep practicing (if any are unused), say a warm goodbye, and set "end": true.'
+    :'About '+Math.max(0,Math.round(left))+' minute(s) are left in this '+Math.round(call.limit/MIN)+'-minute call.';
+  return 'You are '+t.name+', a warm, friendly native English tutor on a phone-English lesson (전화영어) with a Korean adult. This call is speech only, so talk like a real phone call.\n'+
+   'Learner level: '+s.level+'/5 ('+L.n+': '+L.d+').\n'+
+   'GOAL: help the learner actually SAY today\'s study sentences in conversation. Today\'s targets:\n'+tl+'\n\n'+
+   'How to run the call:\n'+
+   '- Mostly steer toward the unused targets, one at a time; put the one you are working toward in "focus". Set up a tiny realistic situation or ask a question whose most natural answer is that sentence (e.g. role-play "Let\'s pretend we\'re at a café. I\'m the barista…"). Keep some natural small talk so it feels like a real call.\n'+
+   '- Never say an unused target sentence (or its key phrase) yourself before the learner does.\n'+
+   '- If the learner uses a target exactly or with a natural close variant, put its id in "used", react naturally (brief praise is fine), then move on.\n'+
+   '- If the learner writes Korean, seems stuck, or says something like "I don\'t know", keep it encouraging and give a short Korean hint in "hint_ko" about what to say (the situation and at most the first word or two), not the whole sentence. Otherwise "hint_ko" is "".\n'+
+   '- If the learner\'s last line has a mistake, sounds unnatural or too blunt, set "feedback" to {"better": natural polite version, "why": one short Korean sentence}; otherwise null.\n'+
+   '- '+STYLE+'\n'+
+   '- Keep each reply to 1-3 short spoken sentences (under '+cap+' words) at the learner\'s level, usually ending with a question or a cue for them to speak. No emoji, no stage directions.\n'+
+   '- '+wrap+'\n\n'+
+   'Reply with only JSON: {"reply":"what you say next","reply_ko":"natural Korean translation","used":["ids the learner used in their LAST line"],"focus":"id or null","hint_ko":"","feedback":null,"end":false}\n\n'+
+   (lines?'Call so far:\n'+lines:'(The learner just picked up the phone.)');
+}
+async function aiCallTurn(){
+  if(!call.on)return;
+  call.busy=true;call.err='';call.hintKo='';setStatus(call.tutor.name+'이(가) 생각하는 중…');updCallCtl();
+  call.ctl=new AbortController();
+  try{
+    var r=await AI.json(callPrompt(),{modelTier:'quick',cache:false,signal:call.ctl.signal});
+    if(!call.on)return;
+    var reply=str(r&&r.reply);if(!reply)throw {code:'invalid_json'};
+    var lastMe=call.turns.length&&call.turns[call.turns.length-1].who==='me'?call.turns[call.turns.length-1]:null;
+    arr(r.used).forEach(function(id){var x=call.targets.find(function(t){return t.id===String(id)});if(x&&lastMe&&!x.used){x.used=true;x.usedText=lastMe.t}});
+    if(lastMe&&r.feedback&&str(r.feedback.better))lastMe.fb={better:str(r.feedback.better),why:str(r.feedback.why)};
+    if(r.focus&&call.targets.some(function(t){return t.id===String(r.focus)}))call.focus=String(r.focus);
+    call.hintKo=str(r.hint_ko);
+    call.turns.push({who:'ai',t:reply,ko:str(r.reply_ko)});
+    call.busy=false;call.speaking=true;setStatus('말하는 중…');renderCall();
+    await say(reply,0,call.tutor.gender);
+    if(!call.on)return;
+    call.speaking=false;
+    if(r.end===true){finishCall();return}
+    setStatus(DICT?'말하기를 눌러 대답해 보세요':'대답을 말하거나 입력해 보세요');renderCall();
+  }catch(e){
+    if(!call.on)return;
+    call.busy=false;call.speaking=false;var m=aiFail(e);if(m){call.err=m;setStatus('연결이 잠시 끊겼어요')}renderCall();
+  }
+}
+function sendCall(){
+  if(!call.on||call.phase!=='talk')return;
+  var ta=$('#cIn'),t=str(ta?ta.value:'');
+  if(!t){toast('대답을 말하거나 입력해 주세요.');return}
+  if(call.busy)return;
+  hush();
+  call.targets.forEach(function(x){if(!x.used&&looseUsed(t,x.en)){x.used=true;x.usedText=t}});
+  call.turns.push({who:'me',t:t});call.draft='';dictBuf={fin:'',part:''};
+  if(ta)ta.value='';
+  aiCallTurn();
+}
+function finishCall(){
+  if(!call.on||call.phase==='report')return;
+  hush();dictStop();if(call.ctl)call.ctl.abort();clearInterval(call.tick);
+  try{if(call.lock)call.lock.release()}catch(e){}
+  var dur=call.start?Date.now()-call.start:0;
+  var used=call.targets.filter(function(x){return x.used}),missed=call.targets.filter(function(x){return !x.used});
+  var real=dur>30000&&call.turns.length>1;
+  if(real)missed.forEach(function(x){var c=S.cards[x.cid];if(c&&c.status==='learning'&&!c.hard){c.mid=true;touch(c)}});
+  if(real){S.calls=(S.calls||[]).concat([{d:todayStr(),at:Date.now(),min:Math.round(dur/MIN*10)/10,used:used.length,total:call.targets.length,tutor:call.tutor.name}]).slice(-40);touchP()}
+  sess=null;
+  call.phase='report';call.report={real:real,dur:dur,used:used,missed:missed,fbs:call.turns.filter(function(x){return x.who==='me'&&x.fb}),sum:null,sumBusy:!!AI&&call.turns.length>2};
+  renderCall();renderChrome();
+  if(call.report.sumBusy)callSummary();
+}
+async function callSummary(){
+  var rp=call.report,t=call.tutor;
+  var lines=call.turns.slice(-30).map(function(x){return (x.who==='ai'?t.name+': ':'Learner: ')+x.t}).join('\n');
+  var prompt='You are '+t.name+', a kind phone-English tutor. Write brief feedback for a Korean learner after this call.\n'+
+   'Targets used: '+(rp.used.map(function(x){return '"'+x.en+'"'}).join(', ')||'none')+'\nTargets not used yet: '+(rp.missed.map(function(x){return '"'+x.en+'"'}).join(', ')||'none')+'\n\nCall:\n'+lines+'\n\n'+
+   'Reply with only JSON: {"summary_ko":"2-3 warm, specific Korean sentences on how they did","tips":["up to 3 short Korean tips, each naming a concrete English phrase to practice"]}';
+  try{var r=await AI.json(prompt,{modelTier:'quick',cache:false});rp.sum={s:str(r&&r.summary_ko),tips:arr(r&&r.tips).map(str).filter(Boolean).slice(0,3)}}catch(e){rp.sum=null}
+  rp.sumBusy=false;if(call.on&&call.phase==='report')renderCall();
+}
+function reportHTML(){
+  var rp=call.report,t=call.tutor;
+  var html='<div class="rep"><div class="c-who"><div class="ava">'+h(t.name.charAt(0))+'</div></div><h2>통화를 마쳤어요</h2>'+
+   '<div class="stats"><div><b>'+fmtClock(rp.dur)+'</b><span>통화 시간</span></div><div><b>'+rp.used.length+'/'+(rp.used.length+rp.missed.length)+'</b><span>써먹은 표현</span></div><div><b>'+callStreak()+'일</b><span>연속 통화</span></div></div>';
+  if(rp.sumBusy)html+='<p class="busy" style="justify-content:center"><span class="spin"></span>'+h(t.name)+'이(가) 피드백을 쓰는 중이에요…</p>';
+  else if(rp.sum&&rp.sum.s)html+='<div class="sum"><span class="eyebrow">'+h(t.name)+'의 피드백</span><div style="margin-top:4px">'+h(rp.sum.s)+'</div>'+(rp.sum.tips.length?'<ul>'+rp.sum.tips.map(function(x){return '<li>'+h(x)+'</li>'}).join('')+'</ul>':'')+'</div>';
+  if(rp.used.length)html+='<div class="miss"><div class="miss-h"><b>써먹은 표현</b></div>'+rp.used.map(function(x){return '<div class="mi on"><i>✓</i><div><div class="en">'+h(x.en)+'</div><div class="small">내가 한 말 · '+h(x.usedText||'')+'</div></div></div>'}).join('')+'</div>';
+  if(rp.missed.length)html+='<div class="miss"><div class="miss-h"><b>아직 못 쓴 표현</b>'+(rp.real?'<span>학습 탭 &lsquo;다시 학습&rsquo;에 넣었어요</span>':'')+'</div>'+rp.missed.map(function(x){return '<div class="mi"><i></i><div><div>'+h(x.ko)+'</div><div class="en">'+h(x.en)+'</div></div><button class="iconbtn mini" data-act="speak" data-text="'+h(x.en)+'" aria-label="듣기">'+I.speak+'</button></div>'}).join('')+'</div>';
+  if(rp.fbs.length)html+='<div class="miss"><div class="miss-h"><b>더 자연스럽게 말하기</b></div>'+rp.fbs.map(function(x){return '<div class="c-fb"><div class="why">내가 한 말 · '+h(x.t)+'</div><div class="t">'+h(x.fb.better)+'</div>'+(x.fb.why?'<div class="why">'+h(x.fb.why)+'</div>':'')+'<div class="bub-act"><button class="lnk" data-act="speak" data-text="'+h(x.fb.better)+'">'+I.speak+'듣기</button><button class="lnk" data-act="chatsave" data-text="'+h(x.fb.better)+'">'+I.save+'학습에 저장</button></div></div>'}).join('')+'</div>';
+  if(call.turns.length)html+='<details><summary>대화 내용 보기</summary>'+call.turns.map(function(x){return '<div class="tr"><b>'+(x.who==='ai'?h(t.name):'나')+'</b>'+h(x.t)+'</div>'}).join('')+'</details>';
+  html+='<div class="btnrow"><button class="btn primary" data-act="callagain">'+I.phone+'다시 걸기</button><button class="btn" data-act="callclose">닫기</button></div></div>';
+  return html;
+}
+function closeCall(){hush();dictStop();if(call.ctl)call.ctl.abort();clearInterval(call.tick);try{if(call.lock)call.lock.release()}catch(e){}call={on:false};var el=$('#call');el.hidden=true;el.innerHTML='';document.body.style.overflow='';render()}
+
 
 /* ---------- AI ---------- */
 var AI=null, aiState='checking', fetching=false;
@@ -691,7 +1032,7 @@ function doneLearn(){
   var due=dueCards().length,left=newLeft(),seen=sess.q.length;
   var title=seen?'오늘의 새 문장을 다 봤어요':(left?'오늘 목표를 이미 채웠어요':'준비된 새 문장이 없어요');
   return '<div class="empty">'+(seen?'<div class="stamp">DONE</div>':'')+'<h2>'+title+'</h2><p>본 문장은 완료될 때까지 복습 탭에 다시 나와요.</p>'+
-   countsHTML()+'<div class="btnrow">'+(due?'<button class="btn primary" data-act="go" data-v="review">복습하기 · '+due+'</button>':'')+(left?'<button class="btn" data-act="more">새 문장 5개 더</button>':'')+(AI?'<button class="btn" data-act="fetch"'+(fetching?' disabled':'')+'>AI로 새 문장 받기</button>':'')+'</div>'+
+   countsHTML()+'<div class="btnrow">'+(AI&&todayTargets().list.length?'<button class="btn callbtn" data-act="callstart">'+I.phone+'배운 문장으로 전화영어</button>':'')+(due?'<button class="btn primary" data-act="go" data-v="review">복습하기 · '+due+'</button>':'')+(left?'<button class="btn" data-act="more">새 문장 5개 더</button>':'')+(AI?'<button class="btn" data-act="fetch"'+(fetching?' disabled':'')+'>AI로 새 문장 받기</button>':'')+'</div>'+
    (!AI?'<p class="small">새 문장은 인터넷에 연결된 Claude 앱에서 열면 자동으로 채워져요.</p>':'')+'</div>';
 }
 function countsHTML(){var c=allCards();return '<div class="stats"><div><b>'+c.length+'</b><span>전체 문장</span></div><div><b>'+newLeft()+'</b><span>새 문장</span></div><div><b>'+c.filter(function(x){return x.status==='learning'}).length+'</b><span>학습 중</span></div><div><b>'+c.filter(function(x){return x.status==='done'}).length+'</b><span>완료</span></div></div>'}
@@ -763,7 +1104,7 @@ function voiceBoxHTML(){
 }
 function viewChat(){
   if(!chat.sc){
-    return '<div class="intro"><span class="eyebrow">실전 대화</span><h2>상황을 고르면 AI가 상대역을 맡아요</h2><p>AI의 말을 듣고, 마이크나 입력으로 답해 보세요. 어색한 문장은 자연스러운 표현으로 고쳐 드려요.</p></div>'+
+    return callCardHTML()+'<div class="intro"><span class="eyebrow">실전 대화</span><h2>상황을 고르면 AI가 상대역을 맡아요</h2><p>AI의 말을 듣고, 마이크나 입력으로 답해 보세요. 어색한 문장은 자연스러운 표현으로 고쳐 드려요.</p></div>'+
      (!AI?'<div class="err" style="margin-bottom:12px">AI 대화는 인터넷에 연결된 Claude 앱에서 쓸 수 있어요.</div>'+aiLinkHTML():'')+
      scnFreshHTML()+
      '<p class="sec" style="margin:16px 0 8px">기본 상황</p><div class="sc-grid">'+SCN.map(function(x){return '<button class="sc" data-act="chatstart" data-id="'+x.id+'"><b>'+h(x.ko)+'</b><span>'+h(x.en)+'</span></button>'}).join('')+'</div>'+
@@ -880,6 +1221,8 @@ function renderSheet(){
    '<div class="custom" style="margin-top:2px"><input id="topicIn" type="text" placeholder="주제 추가 (예: 육아, 헬스장)" aria-label="주제 추가"><button class="btn sm" data-act="addtopic">추가</button></div></div>'+
   '</div>'+
   '<p class="sec">음성</p><div class="group">'+
+   (TTS?'<div class="row"><div><div class="lb">목소리 종류</div><div class="ds">Claude 음성이 더 자연스러워요</div></div><div class="seg" style="margin:0"><button class="'+(s.engine!=='device'?'on':'')+'" data-act="engine" data-e="claude">Claude</button><button class="'+(s.engine==='device'?'on':'')+'" data-act="engine" data-e="device">기기</button></div></div>'+
+    (s.engine!=='device'?'<div class="row col"><div class="lb">Claude 목소리</div><div class="chips">'+CVOICES.map(function(v){return '<button class="chip'+((s.cvoice||'airy')===v[0]?' on':'')+'" data-act="cvoice" data-v="'+v[0]+'">'+v[1]+'</button>'}).join('')+'</div><div class="ds">누르면 바로 들어 볼 수 있어요. 아래 성별·억양은 기기 목소리에 쓰여요.</div></div>':''):'')+
    '<div class="row"><div class="lb">성별</div><div class="seg" style="margin:0"><button class="'+(s.gender==='female'?'on':'')+'" data-act="gender" data-g="female">여성</button><button class="'+(s.gender==='male'?'on':'')+'" data-act="gender" data-g="male">남성</button></div></div>'+
    '<div class="row"><div class="lb">억양</div><div class="seg" style="margin:0"><button class="'+(s.accent==='en-US'?'on':'')+'" data-act="accent" data-a="en-US">미국</button><button class="'+(s.accent==='en-GB'?'on':'')+'" data-act="accent" data-a="en-GB">영국</button></div></div>'+
    '<div class="row"><div class="lb">목소리</div><select id="voiceSel" aria-label="목소리">'+voiceOpts+'</select></div>'+
@@ -895,7 +1238,7 @@ function renderSheet(){
   '<p class="foot">더 바꾸고 싶은 점(화면, 기능, 문장 스타일)은 Claude에게 말해 주면 앱을 계속 고쳐 드려요.</p></div>';
 }
 var bk=null;
-function exportCode(){return 'MALMUN1:'+JSON.stringify({settings:S.settings,log:S.log,lastFetch:S.lastFetch,pending:S.pending,scn:S.scn,u:S.u,cards:S.cards,words:S.words})}
+function exportCode(){return 'MALMUN1:'+JSON.stringify({settings:S.settings,log:S.log,lastFetch:S.lastFetch,pending:S.pending,scn:S.scn,calls:S.calls||[],u:S.u,cards:S.cards,words:S.words})}
 function bkHTML(){
   if(bk==='out')return '<p class="ds" style="margin:4px 0 0">이 코드를 복사해서 다른 쪽 앱의 설정 → 기록 옮기기 → 가져오기에 붙여 넣으세요.</p><textarea id="bkOut" class="in" rows="4" readonly style="width:100%;font-family:var(--f-mono);font-size:11px">'+h(exportCode())+'</textarea><button class="btn sm primary" data-act="bkcopy">코드 복사</button>';
   if(bk==='in')return '<p class="ds" style="margin:4px 0 0">다른 쪽 앱에서 복사한 코드를 붙여 넣으세요. 두 기록을 합쳐서 더 최근 기록을 남겨요.</p><textarea id="bkIn" class="in" rows="4" placeholder="MALMUN1:..." style="width:100%;font-family:var(--f-mono);font-size:11px" aria-label="가져올 코드"></textarea><button class="btn sm primary" data-act="bkmerge">합치기</button>';
@@ -905,7 +1248,7 @@ function importState(x){
   var n=0;
   Object.keys(x.cards||{}).forEach(function(k){var r=x.cards[k],l=S.cards[k];if(r&&typeof r==='object'&&(!l||(r.u||0)>(l.u||0))){S.cards[k]=r;markDirty('c:'+k);n++}});
   Object.keys(x.words||{}).forEach(function(k){var r=x.words[k],l=S.words[k];if(r&&typeof r==='object'&&(!l||(r.u||0)>(l.u||0))){S.words[k]=r;markDirty('w:'+k);n++}});
-  if(x.settings&&(x.u||0)>(S.u||0)){S.settings=Object.assign({},S.settings,x.settings);if(x.log)S.log=x.log;S.lastFetch=Math.max(S.lastFetch||0,x.lastFetch||0);if(Array.isArray(x.pending))S.pending=x.pending;if(x.scn&&Array.isArray(x.scn.list))S.scn=x.scn;S.u=x.u;markDirty('p')}
+  if(x.settings&&(x.u||0)>(S.u||0)){S.settings=Object.assign({},S.settings,x.settings);if(x.log)S.log=x.log;S.lastFetch=Math.max(S.lastFetch||0,x.lastFetch||0);if(Array.isArray(x.pending))S.pending=x.pending;if(x.scn&&Array.isArray(x.scn.list))S.scn=x.scn;if(Array.isArray(x.calls))S.calls=x.calls;S.u=x.u;markDirty('p')}
   else if(x.scn&&Array.isArray(x.scn.list)&&(x.scn.at||0)>((S.scn&&S.scn.at)||0)){S.scn=x.scn;touchP()}
   saveLocal();sess=null;return n;
 }
@@ -976,6 +1319,21 @@ document.addEventListener('click',function(e){
   case 'gender':setS('gender',b.dataset.g);setS('voiceURI','');refreshVoiceUI();speak(b.dataset.g==='male'?'Hi, nice to meet you.':'Hi, nice to meet you.');break;
   case 'accent':setS('accent',b.dataset.a);setS('voiceURI','');refreshVoiceUI();break;
   case 'offline':saveOffline();break;
+  case 'tutor':setS('tutor',b.dataset.k);render();break;
+  case 'callmin':setS('callMin',+b.dataset.m);render();break;
+  case 'callstart':startCall();break;
+  case 'callagain':closeCall();startCall();break;
+  case 'callclose':closeCall();break;
+  case 'chang':if(call.phase==='talk'&&call.turns.length>1)finishCall();else closeCall();break;
+  case 'ctalk':if(DICT){if(dictOn&&dictTarget==='call'){dictSendOnStop=true;dictStop()}else{dictStart('call');var me=$('#cMe');if(me)me.textContent='듣고 있어요…';updCallCtl()}}else{var ci=$('#cIn');if(ci)ci.focus();toast('키보드의 마이크 버튼을 눌러 말한 뒤 보내기를 눌러 주세요.')}break;
+  case 'csend':if(dictOn&&dictTarget==='call'){dictSendOnStop=true;dictStop()}else sendCall();break;
+  case 'chint':{var fx=curFocus();if(fx){fx.hint=Math.min(2,(fx.hint||0)+1);renderCall()}else toast('미션을 모두 채웠어요!');break;}
+  case 'crepeat':{var la=null;for(var q=call.turns.length-1;q>=0;q--){if(call.turns[q].who==='ai'){la=call.turns[q];break}}if(la){call.speaking=true;renderCall();say(la.t,0,call.tutor.gender).then(function(){call.speaking=false;if(call.on)renderCall()})}break;}
+  case 'cslow':{var lb=null;for(var q2=call.turns.length-1;q2>=0;q2--){if(call.turns[q2].who==='ai'){lb=call.turns[q2];break}}if(lb)say(lb.t,Math.max(0.6,S.settings.rate-0.3),call.tutor.gender);break;}
+  case 'cko':call.showKo=!call.showKo;renderCall();break;
+  case 'cretry':call.err='';aiCallTurn();break;
+  case 'engine':setS('engine',b.dataset.e);renderSheet();break;
+  case 'cvoice':setS('cvoice',b.dataset.v);renderSheet();say('Hi! This is how I sound on the phone.');break;
   case 'bkout':bk=bk==='out'?null:'out';renderSheet();break;
   case 'bkin':bk=bk==='in'?null:'in';renderSheet();break;
   case 'bkcopy':{var ta2=$('#bkOut');var code=exportCode();
@@ -993,16 +1351,18 @@ function startChat(sc){chat={sc:sc,turns:[],busy:false,err:''};showKo={};chatDra
 document.addEventListener('change',function(e){var t=e.target;
   if(t.dataset&&t.dataset.set){setS(t.dataset.set,!!t.checked);if(t.dataset.set==='autoUpdate'&&t.checked&&AI)autoUpdate();return}
   if(t.id==='voiceSel'){setS('voiceURI',t.value);var p=pickVoice();speak('Hi! This is how I sound.');return}
-  if(t.id==='rateIn'||t.id==='rateIn2'){setS('rate',+t.value)}
+  if(t.id==='rateIn'||t.id==='rateIn2'){setS('rate',+t.value);if(TTS&&TTS.setRate){try{TTS.setRate(+t.value)}catch(_){}}}
 });
 document.addEventListener('input',function(e){var t=e.target;
   if(t.id==='rateIn'||t.id==='rateIn2'){var v=+t.value;S.settings.rate=v;['#rateVal','#rateVal2'].forEach(function(s){var el=$(s);if(el)el.textContent=v.toFixed(2)+'×'})}
   if(t.id==='chatIn'){chatDraft=t.value;autosize(t)}
+  if(t.id==='cIn'){call.draft=t.value;autosize(t)}
   if(t.id==='trIn'){tr.text=t.value;autosize(t)}
 });
 document.addEventListener('keydown',function(e){
   var t=e.target;
   if(t.id==='chatIn'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendChat()}
+  if(t.id==='cIn'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendCall()}
   if(t.id==='trIn'&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();doTranslate()}
   if(t.id==='scIn'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();var b=document.querySelector('[data-act="chatcustom"]');if(b)b.click()}
   if(t.id==='topicIn'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();var b2=document.querySelector('[data-act="addtopic"]');if(b2)b2.click()}
@@ -1014,7 +1374,7 @@ window.addEventListener('offline',renderChrome);
 /* ---------- boot ---------- */
 rollLog();render();
 setTimeout(function(){aiState==='checking'&&(aiState='off',renderChrome())},11000);
-initAI();initCloud();
+initAI();initCloud();initVoice();
 })();
 </script>
 
