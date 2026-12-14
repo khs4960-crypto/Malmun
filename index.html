@@ -261,7 +261,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .callbtn{background:var(--good);color:#fff;border-color:transparent;min-height:54px;font-size:16.5px;border-radius:16px}
 .callbtn svg{width:20px;height:20px}
 .call{position:fixed;inset:0;z-index:55;background:linear-gradient(180deg,var(--p-lav) 0%,var(--bg) 45%,var(--p-mint) 100%);overflow-y:auto;-webkit-overflow-scrolling:touch}
-.call-in{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.call-in{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.call-in>.rep{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 .c-top{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
 .c-time{font-family:var(--f-mono);font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
 .c-time.late{color:var(--bad)}
@@ -293,14 +294,16 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .mi.focus{outline:2px solid var(--accent);outline-offset:-2px}
 .mi .en{font-size:15px;margin-top:2px}
 .c-me{min-height:1.5em;font-size:15px;color:var(--accent);text-align:center;word-break:break-word}
-.c-ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;margin-top:auto}
-.c-ctl button{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:var(--ink);padding:0}
-.c-ctl .rb{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:var(--shadow);color:var(--ink)}
-.c-ctl .rb svg{width:24px;height:24px}
-.c-ctl .talk .rb{width:68px;height:68px;background:var(--accent);color:#fff}
-.c-ctl .talk.on .rb{background:var(--bad);animation:pulse 1.2s infinite}
-.c-ctl .hang .rb{background:var(--bad);color:#fff}
-.c-ctl button[disabled]{opacity:.45}
+.c-foot{position:sticky;bottom:0;margin:auto -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-radius:18px 18px 0 0;box-shadow:0 -8px 20px -14px rgba(89,97,214,.45);display:flex;flex-direction:column;gap:10px}
+.c-ctl{display:flex;gap:8px;flex-wrap:wrap}
+.c-ctl .pill-b{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:13.5px;color:var(--ink);padding:0 10px}
+.c-ctl .pill-b svg{width:18px;height:18px;flex:none}
+.c-ctl .pill-b.talk{background:var(--accent);color:#fff;border-color:transparent}
+.c-ctl .pill-b.talk.on{background:var(--bad);animation:pulse 1.2s infinite}
+.c-ctl .pill-b[disabled]{opacity:.45}
+.hangb{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--bad);color:#fff;font-weight:700;font-size:13.5px;padding:8px 14px;min-height:38px}
+.hangb svg{width:16px;height:16px}
+.c-in .send{width:48px;height:48px;flex:none}
 .c-in{display:flex;gap:8px;align-items:flex-end}
 .c-in .in{background:rgba(255,255,255,.9)}
 .rep{display:flex;flex-direction:column;gap:12px}
@@ -685,7 +688,7 @@ function renderCall(){
   var used=call.targets.filter(function(x){return x.used}).length,f=curFocus();
   var avaCls=call.phase==='ring'?'ring':call.speaking?'talk':'';
   var html='<div class="call-in">'+
-   '<div class="c-top"><span>전화영어 · Lv.'+S.settings.level+'</span><span class="c-time" id="cTime">'+(call.start?fmtClock(Date.now()-call.start):'0:00')+' / '+fmtClock(call.limit)+'</span></div>'+
+   '<div class="c-top"><span class="c-time" id="cTime">'+(call.start?fmtClock(Date.now()-call.start):'0:00')+' / '+fmtClock(call.limit)+'</span><button class="hangb" data-act="chang">'+I.phone+'끊기</button></div>'+
    '<div class="c-who"><div class="ava '+avaCls+'">'+h(t.name.charAt(0))+'</div><b>'+h(t.name)+'</b><span class="c-st" id="cSt">'+h(call.status)+'</span></div>';
   if(last){
     html+='<div class="c-line"><div class="t">'+h(last.t)+'</div>'+(call.showKo&&last.ko?'<div class="k">'+h(last.ko)+'</div>':'')+
@@ -699,18 +702,17 @@ function renderCall(){
   html+='<div class="miss"><div class="miss-h"><b>오늘의 미션</b><span>'+used+' / '+call.targets.length+' 사용</span></div>'+
    call.targets.map(function(x){return '<div class="mi'+(x.used?' on':'')+(f&&f.id===x.id&&!x.used?' focus':'')+'"><i>'+(x.used?'✓':'')+'</i><div><div>'+h(x.ko)+'</div>'+(x.used?'<div class="en">'+h(x.en)+'</div>':'')+'</div></div>'}).join('')+'</div>';
   html+='<div class="c-me" id="cMe">'+(dictOn&&dictTarget==='call'?h(dictBuf.fin+dictBuf.part)||'듣고 있어요…':'')+'</div>'+
-   '<div class="c-ctl" id="cCtl">'+callCtlHTML()+'</div>'+
-   '<div class="c-in"><textarea id="cIn" class="in" rows="1" placeholder="'+(DICT?'직접 입력해도 돼요':'키보드의 받아쓰기 버튼으로 말해 보세요')+'" aria-label="내 대답">'+h(call.draft||'')+'</textarea><button class="iconbtn send" data-act="csend" aria-label="보내기">'+I.send+'</button></div>';
+   '<div class="c-foot"><div class="c-ctl" id="cCtl">'+callCtlHTML()+'</div>'+
+   '<div class="c-in"><textarea id="cIn" class="in" rows="1" placeholder="'+(DICT?'직접 입력해도 돼요':'영어 키보드의 🎤로 말해 보세요')+'" aria-label="내 대답">'+h(call.draft||'')+'</textarea><button class="iconbtn send" data-act="csend" aria-label="보내기">'+I.send+'</button></div></div>';
   html+='</div>';
   el.innerHTML=html;
   var ta=$('#cIn');if(ta)autosize(ta);
 }
 function callCtlHTML(){
   var talkOn=dictOn&&dictTarget==='call';
-  return '<button data-act="chint"'+(call.phase!=='talk'?' disabled':'')+'><span class="rb">'+I.bulb+'</span>힌트</button>'+
-   '<button class="talk'+(talkOn?' on':'')+'" data-act="ctalk"'+(call.phase!=='talk'||call.busy?' disabled':'')+'><span class="rb">'+I.mic+'</span>'+(talkOn?'말하고 보내기':DICT?'말하기':'받아쓰기')+'</button>'+
-   '<button data-act="crepeat"'+(call.turns.length?'':' disabled')+'><span class="rb">'+I.speak+'</span>다시 듣기</button>'+
-   '<button class="hang" data-act="chang"><span class="rb">'+I.phone+'</span>끊기</button>';
+  return '<button class="pill-b" data-act="chint"'+(call.phase!=='talk'?' disabled':'')+'>'+I.bulb+'힌트</button>'+
+   '<button class="pill-b" data-act="crepeat"'+(call.turns.length?'':' disabled')+'>'+I.speak+'다시 듣기</button>'+
+   (DICT?'<button class="pill-b talk'+(talkOn?' on':'')+'" data-act="ctalk"'+(call.phase!=='talk'||call.busy?' disabled':'')+'>'+I.mic+(talkOn?'말하고 보내기':'말하기')+'</button>':'');
 }
 function updCallCtl(){var c=$('#cCtl');if(c)c.innerHTML=callCtlHTML();var me=$('#cMe');if(me&&!(dictOn&&dictTarget==='call'))me.textContent=''}
 function setStatus(s){call.status=s;var el=$('#cSt');if(el)el.textContent=s}
