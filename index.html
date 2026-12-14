@@ -438,7 +438,7 @@ var I={
 };
 
 /* ---------- state ---------- */
-function defaults(){return {v:1,settings:{level:2,daily:8,ipa:true,autoSpeak:false,autoUpdate:true,topics:TOPICS.slice(0,9),gender:'female',accent:'en-US',voiceURI:'',rate:0.95,chatKo:false,chatSpeak:true,tutor:'emma',callMin:10,cvoice:'airy',engine:'claude'},cards:{},words:{},pending:[],log:{date:'',newDone:0,extra:0},lastFetch:0,scn:{list:[],at:0},calls:[],u:0}}
+function defaults(){return {v:1,settings:{level:2,daily:8,ipa:true,autoSpeak:false,autoUpdate:true,topics:TOPICS.slice(0,9),gender:'female',accent:'en-US',voiceURI:'',rate:0.95,chatKo:false,chatSpeak:true,tutor:'emma',callMin:10,callRate:1,cvoice:'airy',engine:'claude'},cards:{},words:{},pending:[],log:{date:'',newDone:0,extra:0},lastFetch:0,scn:{list:[],at:0},calls:[],u:0}}
 function mkBase(b,i){return {id:'b'+(i+1),level:b[0],topic:b[1],ko:b[2],en:b[3],ipa:b[4],note:b[5],words:b[6].map(function(w){return {w:w[0],ipa:w[1],pos:w[2],ko:w[3]}}),v:b[7]?{ko:b[7][0],en:b[7][1],ipa:b[7][2]}:null,src:'base',status:'new',box:0,due:0,added:i,u:0}}
 function mergeMap(dst,src){if(!src)return;Object.keys(src).forEach(function(k){var r=src[k];if(!r||typeof r!=='object')return;var l=dst[k];if(!l||(r.u||0)>(l.u||0))dst[k]=r})}
 function absorb(x){if(!x||typeof x!=='object')return;
@@ -654,7 +654,9 @@ function callCardHTML(){
    '<p>'+p+'튜터가 상황을 만들어 주면, 아래 표현을 직접 말해서 미션을 채워 보세요.'+(doneToday?' 오늘 이미 한 번 통화했어요.':'')+'</p>'+
    '<ul class="tlist">'+L.slice(0,3).map(function(c){return '<li>'+h(c.ko)+'</li>'}).join('')+(L.length>3?'<li class="more">외 '+(L.length-3)+'개</li>':'')+'</ul>'+
    '<div class="cc-opts"><div class="seg">'+Object.keys(TUTORS).map(function(k){return '<button class="'+((s.tutor||'emma')===k?'on':'')+'" data-act="tutor" data-k="'+k+'">'+TUTORS[k].name+'</button>'}).join('')+'</div>'+
-   '<div class="seg">'+[5,10,15].map(function(m){return '<button class="'+((s.callMin||10)===m?'on':'')+'" data-act="callmin" data-m="'+m+'">'+m+'분</button>'}).join('')+'</div></div>'+
+   '<div class="seg">'+[5,10,15].map(function(m){return '<button class="'+((s.callMin||10)===m?'on':'')+'" data-act="callmin" data-m="'+m+'">'+m+'분</button>'}).join('')+'</div>'+
+   '<div class="seg">'+[[0.85,'천천히'],[1,'보통'],[1.15,'빠르게']].map(function(r){return '<button class="'+((s.callRate||1)===r[0]?'on':'')+'" data-act="callrate" data-r="'+r[0]+'">'+r[1]+'</button>'}).join('')+'</div></div>'+
+   (useClaudeVoice()?'<div><p class="small" style="margin:0 0 6px">통화 목소리 · 눌러서 들어 보고 마음에 드는 목소리를 고르세요</p><div class="chips">'+CVOICES.map(function(v){return '<button class="chip'+((s.cvoice||'airy')===v[0]?' on':'')+'" data-act="cvoice2" data-v="'+v[0]+'">'+v[1]+'</button>'}).join('')+'</div></div>':'')+
    (AI?'<button class="btn callbtn" data-act="callstart">'+I.phone+'전화 걸기</button>':aiLinkHTML()||'<p class="small">전화영어는 인터넷에 연결된 Claude 앱에서 쓸 수 있어요.</p>')+
    '</section>';
 }
@@ -729,7 +731,7 @@ function callPrompt(){
   var wrap=!call.turns.length?'This is the very start of the call. Greet the learner like a real phone-English tutor calling a student (e.g. "Hi, this is '+t.name+'! Is now a good time to talk?"), then one light small-talk question.'
     :(left<=1.3||allUsed||call.wantEnd)?'It is time to wrap up NOW: in 2-3 short sentences praise one specific thing they said, name one target phrase to keep practicing (if any are unused), say a warm goodbye, and set "end": true.'
     :'About '+Math.max(0,Math.round(left))+' minute(s) are left in this '+Math.round(call.limit/MIN)+'-minute call.';
-  return 'You are '+t.name+', a warm, friendly native English tutor on a phone-English lesson (전화영어) with a Korean adult. This call is speech only, so talk like a real phone call.\n'+
+  return 'You are '+t.name+', a warm, kind and encouraging female native English tutor on a phone-English lesson (전화영어) with a Korean adult. This call is speech only, so talk like a real phone call.\n'+
    'Learner level: '+s.level+'/5 ('+L.n+': '+L.d+').\n'+
    'GOAL: help the learner actually SAY today\'s study sentences in conversation. Today\'s targets:\n'+tl+'\n\n'+
    'How to run the call:\n'+
@@ -759,7 +761,7 @@ async function aiCallTurn(){
     call.hintKo=str(r.hint_ko);
     call.turns.push({who:'ai',t:reply,ko:str(r.reply_ko)});
     call.busy=false;call.speaking=true;setStatus('말하는 중…');renderCall();
-    await say(reply,0,call.tutor.gender);
+    await say(reply,S.settings.callRate||1,call.tutor.gender);
     if(!call.on)return;
     call.speaking=false;
     if(r.end===true){finishCall();return}
@@ -1322,14 +1324,16 @@ document.addEventListener('click',function(e){
   case 'tutor':setS('tutor',b.dataset.k);render();break;
   case 'callmin':setS('callMin',+b.dataset.m);render();break;
   case 'callstart':startCall();break;
+  case 'callrate':setS('callRate',+b.dataset.r);render();say('Hi, this is Emma. How was your day?',+b.dataset.r,'female');break;
+  case 'cvoice2':setS('cvoice',b.dataset.v);render();say('Hi, this is Emma. How was your day?',S.settings.callRate||1,'female');break;
   case 'callagain':closeCall();startCall();break;
   case 'callclose':closeCall();break;
   case 'chang':if(call.phase==='talk'&&call.turns.length>1)finishCall();else closeCall();break;
   case 'ctalk':if(DICT){if(dictOn&&dictTarget==='call'){dictSendOnStop=true;dictStop()}else{dictStart('call');var me=$('#cMe');if(me)me.textContent='듣고 있어요…';updCallCtl()}}else{var ci=$('#cIn');if(ci)ci.focus();toast('키보드의 마이크 버튼을 눌러 말한 뒤 보내기를 눌러 주세요.')}break;
   case 'csend':if(dictOn&&dictTarget==='call'){dictSendOnStop=true;dictStop()}else sendCall();break;
   case 'chint':{var fx=curFocus();if(fx){fx.hint=Math.min(2,(fx.hint||0)+1);renderCall()}else toast('미션을 모두 채웠어요!');break;}
-  case 'crepeat':{var la=null;for(var q=call.turns.length-1;q>=0;q--){if(call.turns[q].who==='ai'){la=call.turns[q];break}}if(la){call.speaking=true;renderCall();say(la.t,0,call.tutor.gender).then(function(){call.speaking=false;if(call.on)renderCall()})}break;}
-  case 'cslow':{var lb=null;for(var q2=call.turns.length-1;q2>=0;q2--){if(call.turns[q2].who==='ai'){lb=call.turns[q2];break}}if(lb)say(lb.t,Math.max(0.6,S.settings.rate-0.3),call.tutor.gender);break;}
+  case 'crepeat':{var la=null;for(var q=call.turns.length-1;q>=0;q--){if(call.turns[q].who==='ai'){la=call.turns[q];break}}if(la){call.speaking=true;renderCall();say(la.t,S.settings.callRate||1,call.tutor.gender).then(function(){call.speaking=false;if(call.on)renderCall()})}break;}
+  case 'cslow':{var lb=null;for(var q2=call.turns.length-1;q2>=0;q2--){if(call.turns[q2].who==='ai'){lb=call.turns[q2];break}}if(lb)say(lb.t,Math.max(0.7,(S.settings.callRate||1)-0.25),call.tutor.gender);break;}
   case 'cko':call.showKo=!call.showKo;renderCall();break;
   case 'cretry':call.err='';aiCallTurn();break;
   case 'engine':setS('engine',b.dataset.e);renderSheet();break;
